@@ -1,0 +1,21 @@
+//flexbox
+@mixin flex($direction, $justify: flex-start) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-content: flex-start;
+}
+
+//breakpoints
+$breakpoint-size: (
+  "mobile": 400px,
+  "tablet": 720px,
+  "laptop": 1100px,
+  "desktop": 1440px,
+);
+
+@mixin breakpoint($size) {
+  @media (min-width: map-get($breakpoint-size, $size)) {
+    @content;
+  }
+}
